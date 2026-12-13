@@ -1,0 +1,68 @@
+[
+  {
+    "id": "health-score",
+    "title": "How the health score is calculated",
+    "keywords": ["health", "score", "calculated", "calculation", "points", "formula", "risk"],
+    "body": "The health score starts at 100. It drops 5 points for each open ticket and 8 more for each open P1. It drops as the share of late tickets rises, up to 40 points. It drops 10 points for each rating point below 4, and 6 points if 12 or more tickets arrived in the last 30 days. The score stays between 0 and 100. It is a call-list rule, not a prediction that the customer will leave."
+  },
+  {
+    "id": "bands",
+    "title": "What Healthy, Watch, and At risk mean",
+    "keywords": ["healthy", "watch", "risk", "band", "call", "at"],
+    "body": "80 and above is healthy: leave them on the normal cadence. 60 to 79 is watch: send a check-in this week. Below 60 is at risk: call them today and start with the topic that comes up most. The band describes the queue we can see. It does not say the customer has already decided to cancel."
+  },
+  {
+    "id": "sla",
+    "title": "The response time we promise",
+    "keywords": ["sla", "promise", "p1", "p2", "p3", "p4", "hours", "urgent", "response", "time"],
+    "body": "P1 is the urgent queue and is promised inside 4 hours. P2 is 8 hours, P3 is 24 hours, and P4 is 72 hours. A ticket is late if it was closed after that limit, or if it is still open and already older than the limit. The clock on the sample dashboard is frozen at 13 December 2026, 18:00."
+  },
+  {
+    "id": "average",
+    "title": "Why open tickets are left out of the average close time",
+    "keywords": ["open", "average", "resolution", "close", "excluded", "zero", "avg"],
+    "body": "An open ticket does not have a close time yet. Counting it as zero hours would make the team look faster than it is. The average uses closed tickets only. Open tickets that are already past the promise still count as late, so the queue is not hidden."
+  },
+  {
+    "id": "auth-404",
+    "title": "The difference between a 401 and a 404",
+    "keywords": ["401", "404", "unauthorized", "not", "found", "token", "username", "missing"],
+    "body": "A 401 means the key or login was rejected. Create a new key, update the integration, and try one call. Do not paste the key into chat. A 404 means that name or resource is not there. Check the spelling before you treat it as an outage. A 403 is different again: the service recognized the caller and refused the action, or, on GitHub, the rate limit is used up."
+  },
+  {
+    "id": "rate-limit",
+    "title": "What a 429 means",
+    "keywords": ["429", "rate", "limit", "many", "retry", "means", "mean"],
+    "body": "A 429 means too many requests in a short window. The data is fine. Stop retrying. If the response includes Retry-After, wait that long and send one call. Retrying immediately keeps the block going. On GitHub, also read X-RateLimit-Remaining. When it hits zero, the next call fails even if the username is valid."
+  },
+  {
+    "id": "server-error",
+    "title": "What a 500 means",
+    "keywords": ["500", "502", "503", "504", "server", "outage", "down", "error"],
+    "body": "A 500 means the service received the request and failed on its side. Wait a minute and try once. If it fails again, send the time and any request id. Do not ask the customer to change their password or settings. 502, 503, and 504 usually mean a gateway or an upstream that did not answer. A call that never returns a status is different: that is a network or browser block, not a 500."
+  },
+  {
+    "id": "invite",
+    "title": "How to invite a teammate",
+    "keywords": ["invite", "teammate", "team", "member", "admin", "user", "add"],
+    "body": "An admin opens Settings, then Team, then Invite, and enters the work email. The teammate sets a password from that email. If the email does not arrive, check the spam folder and the spelling, then send it once more. A view-only role can see the dashboard and cannot close tickets. If the invite button is missing, the signed-in person is not an admin."
+  },
+  {
+    "id": "invoice",
+    "title": "Where to download an invoice",
+    "keywords": ["invoice", "download", "billing", "pdf", "receipt", "payment"],
+    "body": "Open Billing, then Invoices, and choose Download PDF on the month you need. The file matches the plan that was active in that month. If the total looks wrong, compare the seat count on the invoice with Settings, then Team. A refund is not something this article can do. Create a ticket and include the invoice number."
+  },
+  {
+    "id": "password",
+    "title": "Can you reset my password?",
+    "keywords": ["password", "reset", "forgot", "login", "sign", "locked"],
+    "body": "We cannot see your password, and we will not ask you to send it. On the sign-in page, choose Forgot password and use the email on the account. The link expires after an hour. If the email does not arrive, create a ticket with the account email and we will check that the address is the one on file. We still cannot set the password for you."
+  },
+  {
+    "id": "export",
+    "title": "How to export tickets",
+    "keywords": ["export", "csv", "download", "spreadsheet", "columns"],
+    "body": "Open the ticket list, set the filters you want, and choose Export CSV. The file uses the same columns as the dashboard: id, created time, priority, category, status, and close time. Open tickets have an empty close time. Dates are in UTC. If the file is empty, the filters excluded every ticket. Reset them and export again."
+  }
+]

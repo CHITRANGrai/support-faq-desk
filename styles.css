@@ -1,0 +1,35 @@
+:root {
+  --bg: #f3efe6; --ink: #1c1915; --muted: #5f594e; --line: #e3dacd; --card: #fffdf8;
+  --teal: #0f6e56; --teal-soft: #e6f4ef; --amber: #8a5a12; --amber-soft: #fbf3e4;
+  --shadow: 0 1px 2px rgba(28, 25, 21, 0.05), 0 16px 40px rgba(28, 25, 21, 0.05);
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Figtree", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.5; }
+a { color: var(--teal); }
+.top, main, .foot { width: min(820px, calc(100% - 32px)); margin-inline: auto; }
+.top { padding: 40px 0 8px; }
+.eyebrow { margin: 0 0 8px; color: var(--teal); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; }
+h1, h2 { font-family: var(--serif); letter-spacing: -0.02em; }
+h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; }
+h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.lede { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; margin-top: 14px; }
+form { display: flex; gap: 8px; align-items: end; }
+label { flex: 1; display: grid; gap: 6px; font-size: 0.85rem; font-weight: 650; color: var(--muted); }
+input, button, select { font: inherit; border: 1px solid #d9d0c3; border-radius: 10px; min-height: 42px; padding: 8px 10px; background: white; }
+button { cursor: pointer; }
+button.primary { background: var(--ink); color: #fffdf8; border-color: var(--ink); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips button { background: var(--teal-soft); border-color: transparent; color: var(--teal); font-weight: 650; }
+.answer, .unsure { margin-top: 14px; padding: 12px 14px; border-radius: 12px; }
+.answer { background: var(--teal-soft); }
+.unsure { background: var(--amber-soft); }
+.kicker { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.section-note, .foot { color: var(--muted); }
+.ticket { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ticket-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.foot { padding: 10px 0 40px; }
+.foot p { margin: 6px 0; }
+@media (max-width: 640px) { form { flex-direction: column; align-items: stretch; } }
