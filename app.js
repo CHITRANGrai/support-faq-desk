@@ -19,6 +19,7 @@ const CHIPS = [
 ];
 
 let articles = [];
+let statusFilter = "";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -65,15 +66,62 @@ function saveTickets(tickets) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
 }
 
-function renderTickets() {
-  const mount = document.querySelector("#tickets");
-  const tickets = loadTickets();
+function renderScores(question) {
+  const mount = document.querySelector("#scores");
   mount.replaceChildren();
-  if (!tickets.length) {
-    mount.append(el("p", null, "No tickets yet. Ask something the articles do not cover."));
+  const cleaned = (question || "").trim();
+  if (!cleaned) {
+    mount.append(el("p", "section-note", "Ask a question to draw a bar for every article."));
     return;
   }
-  tickets.forEach((ticket) => {
+  const queryTokens = tokens(cleaned);
+  const ranked = articles
+    .map((article) => ({ article, score: scoreArticle(queryTokens, article) }))
+    .sort((a, b) => b.score - a.score);
+  ranked.forEach(({ article, score }) => {
+    const row = el("div", "bar-row");
+    const track = el("span", "track");
+    const fill = el("span", `fill${score >= 2 ? "" : score >= 1 ? " low" : " miss"}`);
+    fill.style.width = `${Math.min(100, (score / 3) * 100)}%`;
+    const mark = el("span", "mark");
+    mark.style.left = `${(2 / 3) * 100}%`;
+    mark.title = "Answer line at 2";
+    track.append(fill, mark);
+    row.append(el("span", null, article.title), track, el("span", "score-num", score.toFixed(2)));
+    mount.append(row);
+  });
+}
+
+function renderTickets() {
+  const mount = document.querySelector("#tickets");
+  const bars = document.querySelector("#status-bars");
+  const tickets = loadTickets();
+  const statuses = ["Open", "Waiting on customer", "Resolved"];
+  const max = Math.max(1, ...statuses.map((status) => tickets.filter((ticket) => ticket.status === status).length));
+  bars.replaceChildren();
+  statuses.forEach((status) => {
+    const count = tickets.filter((ticket) => ticket.status === status).length;
+    const button = el("button", "bar-btn");
+    button.type = "button";
+    button.setAttribute("aria-pressed", statusFilter === status ? "true" : "false");
+    const track = el("span", "track");
+    const fill = el("span", "fill");
+    fill.style.width = `${(count / max) * 100}%`;
+    track.append(fill);
+    button.append(el("span", null, status), track, el("span", "score-num", String(count)));
+    button.addEventListener("click", () => {
+      statusFilter = statusFilter === status ? "" : status;
+      renderTickets();
+    });
+    bars.append(button);
+  });
+  mount.replaceChildren();
+  const shown = tickets.filter((ticket) => !statusFilter || ticket.status === statusFilter);
+  if (!shown.length) {
+    mount.append(el("p", null, tickets.length ? "No tickets in this status." : "No tickets yet. Ask something the articles do not cover."));
+    return;
+  }
+  shown.forEach((ticket) => {
     const card = el("article", "ticket");
     const top = el("div", "ticket-top");
     top.append(el("strong", null, ticket.id));
@@ -88,6 +136,7 @@ function renderTickets() {
     select.addEventListener("change", () => {
       const next = loadTickets().map((item) => item.id === ticket.id ? { ...item, status: select.value } : item);
       saveTickets(next);
+      renderTickets();
     });
     top.append(select);
     card.append(top, el("p", null, ticket.question));
@@ -114,6 +163,7 @@ function createTicket(question) {
 function showAnswer(question) {
   const mount = document.querySelector("#answer");
   mount.replaceChildren();
+  renderScores(question);
   const { top } = bestMatch(question);
   if (top.article && top.score >= 2) {
     const box = el("div", "answer");
@@ -179,6 +229,7 @@ async function main() {
     event.preventDefault();
     ask(document.querySelector("#question").value);
   });
+  renderScores("");
   renderTickets();
 }
 

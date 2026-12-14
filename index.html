@@ -7,7 +7,7 @@
   <meta name="description" content="A support bot that answers from a knowledge base and opens a ticket when it does not know.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,19 +17,27 @@
     <p class="lede">Ask a product question. If the knowledge base has an article, you get that article and nothing invented. If it does not, the bot drafts a ticket instead of guessing. Tickets stay in this browser.</p>
   </header>
   <main>
-    <section class="card">
-      <form id="ask">
-        <label>Question
-          <input id="question" type="text" autocomplete="off" placeholder="How is the health score calculated?">
-        </label>
-        <button type="submit" class="primary">Ask</button>
-      </form>
-      <div id="chips" class="chips"></div>
-      <div id="answer"></div>
+    <section class="layout">
+      <section class="card">
+        <form id="ask">
+          <label>Question
+            <input id="question" type="text" autocomplete="off" placeholder="How is the health score calculated?">
+          </label>
+          <button type="submit" class="primary">Ask</button>
+        </form>
+        <div id="chips" class="chips"></div>
+        <div id="answer"></div>
+      </section>
+      <section class="card">
+        <h2>How close each article is</h2>
+        <p class="section-note">A bar at 2 or above is the answer. Between 1 and 2, the nearest article is shown and a ticket still opens. Below 1, only the ticket opens.</p>
+        <div id="scores" class="bars"></div>
+      </section>
     </section>
     <section class="card">
       <h2>Tickets in this browser</h2>
-      <p class="section-note">Nothing is emailed. Refresh the page and they are still here, until you clear this site's data.</p>
+      <p class="section-note">Nothing is emailed. Status bars count tickets saved in this browser.</p>
+      <div id="status-bars" class="bars"></div>
       <div id="tickets"></div>
     </section>
   </main>
